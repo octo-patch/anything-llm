@@ -130,6 +130,9 @@ function getModelTag() {
     case "deepseek":
       model = process.env.DEEPSEEK_MODEL_PREF;
       break;
+    case "minimax":
+      model = process.env.MINIMAX_MODEL_PREF;
+      break;
     case "litellm":
       model = process.env.LITE_LLM_MODEL_PREF;
       break;

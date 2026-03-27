@@ -27,6 +27,7 @@ import CohereLogo from "@/media/llmprovider/cohere.png";
 import LiteLLMLogo from "@/media/llmprovider/litellm.png";
 import AWSBedrockLogo from "@/media/llmprovider/bedrock.png";
 import DeepSeekLogo from "@/media/llmprovider/deepseek.png";
+import MiniMaxLogo from "@/media/llmprovider/minimax.png";
 import APIPieLogo from "@/media/llmprovider/apipie.png";
 import XAILogo from "@/media/llmprovider/xai.png";
 import ZAiLogo from "@/media/llmprovider/zai.png";
@@ -66,6 +67,7 @@ import TextGenWebUIOptions from "@/components/LLMSelection/TextGenWebUIOptions";
 import LiteLLMOptions from "@/components/LLMSelection/LiteLLMOptions";
 import AWSBedrockLLMOptions from "@/components/LLMSelection/AwsBedrockLLMOptions";
 import DeepSeekOptions from "@/components/LLMSelection/DeepSeekOptions";
+import MiniMaxOptions from "@/components/LLMSelection/MiniMaxOptions";
 import ApiPieLLMOptions from "@/components/LLMSelection/ApiPieOptions";
 import XAILLMOptions from "@/components/LLMSelection/XAiLLMOptions";
 import ZAiLLMOptions from "@/components/LLMSelection/ZAiLLMOptions";
@@ -301,6 +303,14 @@ export const AVAILABLE_LLM_PROVIDERS = [
     options: (settings) => <DeepSeekOptions settings={settings} />,
     description: "Run DeepSeek's powerful LLMs.",
     requiredConfig: ["DeepSeekApiKey"],
+  },
+  {
+    name: "MiniMax",
+    value: "minimax",
+    logo: MiniMaxLogo,
+    options: (settings) => <MiniMaxOptions settings={settings} />,
+    description: "Run MiniMax's powerful LLMs like MiniMax-M2.7.",
+    requiredConfig: ["MiniMaxApiKey"],
   },
   {
     name: "PPIO",

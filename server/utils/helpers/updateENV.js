@@ -663,6 +663,16 @@ const KEY_MAPPING = {
     checks: [isNotEmpty],
   },
 
+  // MiniMax Options
+  MiniMaxApiKey: {
+    envKey: "MINIMAX_API_KEY",
+    checks: [isNotEmpty],
+  },
+  MiniMaxModelPref: {
+    envKey: "MINIMAX_MODEL_PREF",
+    checks: [isNotEmpty],
+  },
+
   // APIPie Options
   ApipieLLMApiKey: {
     envKey: "APIPIE_LLM_API_KEY",

@@ -117,6 +117,12 @@ const LEGACY_MODEL_MAP = {
     "deepseek-coder": 128000,
     "deepseek-reasoner": 128000,
   },
+  minimax: {
+    "MiniMax-M2.7": 1000000,
+    "MiniMax-M2.7-highspeed": 1000000,
+    "MiniMax-M2.5": 204000,
+    "MiniMax-M2.5-highspeed": 204000,
+  },
   xai: {
     "grok-beta": 131072,
   },

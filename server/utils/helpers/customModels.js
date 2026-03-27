@@ -33,6 +33,7 @@ const SUPPORT_CUSTOM_MODELS = [
   "elevenlabs-tts",
   "groq",
   "deepseek",
+  "minimax",
   "apipie",
   "novita",
   "cometapi",
@@ -91,6 +92,8 @@ async function getCustomModels(provider = "", apiKey = null, basePath = null) {
       return await getGroqAiModels(apiKey);
     case "deepseek":
       return await getDeepSeekModels(apiKey);
+    case "minimax":
+      return await getMiniMaxModels(apiKey);
     case "apipie":
       return await getAPIPieModels(apiKey);
     case "novita":
@@ -618,6 +621,52 @@ async function getDeepSeekModels(apiKey = null) {
     });
 
   if (models.length > 0 && !!apiKey) process.env.DEEPSEEK_API_KEY = apiKey;
+  return { models, error: null };
+}
+
+async function getMiniMaxModels(apiKey = null) {
+  const { OpenAI: OpenAIApi } = require("openai");
+  const openai = new OpenAIApi({
+    apiKey: apiKey || process.env.MINIMAX_API_KEY,
+    baseURL: "https://api.minimax.io/v1",
+  });
+  const models = await openai.models
+    .list()
+    .then((results) => results.data)
+    .then((models) =>
+      models.map((model) => ({
+        id: model.id,
+        name: model.id,
+        organization: model.owned_by || "minimax",
+      }))
+    )
+    .catch((e) => {
+      console.error(`MiniMax:listModels`, e.message);
+      return [
+        {
+          id: "MiniMax-M2.7",
+          name: "MiniMax-M2.7",
+          organization: "minimax",
+        },
+        {
+          id: "MiniMax-M2.7-highspeed",
+          name: "MiniMax-M2.7-highspeed",
+          organization: "minimax",
+        },
+        {
+          id: "MiniMax-M2.5",
+          name: "MiniMax-M2.5",
+          organization: "minimax",
+        },
+        {
+          id: "MiniMax-M2.5-highspeed",
+          name: "MiniMax-M2.5-highspeed",
+          organization: "minimax",
+        },
+      ];
+    });
+
+  if (models.length > 0 && !!apiKey) process.env.MINIMAX_API_KEY = apiKey;
   return { models, error: null };
 }
 

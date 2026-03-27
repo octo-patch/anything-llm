@@ -196,6 +196,9 @@ function getLLMProvider({ provider = null, model = null } = {}) {
     case "deepseek":
       const { DeepSeekLLM } = require("../AiProviders/deepseek");
       return new DeepSeekLLM(embedder, model);
+    case "minimax":
+      const { MiniMaxLLM } = require("../AiProviders/minimax");
+      return new MiniMaxLLM(embedder, model);
     case "apipie":
       const { ApiPieLLM } = require("../AiProviders/apipie");
       return new ApiPieLLM(embedder, model);
