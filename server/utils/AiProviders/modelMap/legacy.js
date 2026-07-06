@@ -118,6 +118,7 @@ const LEGACY_MODEL_MAP = {
     "deepseek-reasoner": 128000,
   },
   minimax: {
+    "MiniMax-M3": 1000000,
     "MiniMax-M2.7": 196000,
     "MiniMax-M2.7-highspeed": 196000,
     "MiniMax-M2.5": 196000,

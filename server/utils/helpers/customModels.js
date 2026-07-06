@@ -710,6 +710,11 @@ async function getMinimaxModels(_apiKey = null) {
       console.error(`Minimax:listModels`, e.message);
       return [
         {
+          id: "MiniMax-M3",
+          name: "MiniMax-M3",
+          organization: "minimax",
+        },
+        {
           id: "MiniMax-M2.7",
           name: "MiniMax-M2.7",
           organization: "minimax",
